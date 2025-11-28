@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Smart Task Analyzer</h1>
+    <p class="sub">Analyze and prioritize your tasks — Smart Balance / Deadline Driven / Fastest Wins / High Impact</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel input-panel">
+      <h2>Add Task</h2>
+
+      <div class="form-row">
+        <input id="title" placeholder="Task title" />
+        <input id="due_date" type="date" />
+      </div>
+
+      <div class="form-row">
+        <input id="importance" type="number" min="1" max="10" placeholder="Importance (1-10)" />
+        <input id="estimated_hours" type="number" min="1" placeholder="Estimated hours" />
+      </div>
+
+      <input id="dependencies" placeholder="Dependencies (comma separated)" />
+      <div class="buttons">
+        <button id="addBtn" class="btn-primary">Add Task</button>
+      </div>
+
+      <hr />
+
+      <h3>OR Paste JSON</h3>
+      <textarea id="jsonInput" placeholder='Paste a JSON array of tasks (raw). Example below.'></textarea>
+
+      <div class="small-row">
+        <label for="strategy">Sorting strategy:</label>
+        <select id="strategy">
+          <option value="smart">Smart Balance</option>
+          <option value="deadline">Deadline Driven</option>
+          <option value="fastest">Fastest Wins</option>
+          <option value="impact">High Impact</option>
+        </select>
+        <button id="analyzeBtn" class="btn-primary">Analyze</button>
+      </div>
+
+      <details>
+        <summary>Sample JSON to paste</summary>
+        <pre class="sample">[
+  {
+    "title":"Fix login bug",
+    "due_date":"2025-11-30",
+    "estimated_hours":3,
+    "importance":8,
+    "dependencies":[]
+  },
+  {
+    "title":"Write documentation",
+    "due_date":"2025-12-01",
+    "estimated_hours":4,
+    "importance":7,
+    "dependencies":[]
+  }
+]</pre>
+      </details>
+    </section>
+
+    <section class="panel results-panel">
+      <h2>Analyzed Tasks <small>(sorted)</small></h2>
+      <div id="resultsArea" class="results-area">
+        <!-- Rendered results go here -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Backend: <code>http://127.0.0.1:8000/api/tasks/analyze/</code>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
